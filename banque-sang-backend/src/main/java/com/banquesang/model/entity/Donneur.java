@@ -1,5 +1,6 @@
 package com.banquesang.model.entity;
 
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import jakarta.persistence.*;
 import lombok.*;
 import java.time.LocalDate;
@@ -39,14 +40,16 @@ public class Donneur extends Utilisateur {
     @Column(name = "eligible")
     private Boolean eligible = false;
 
-    // ↓ Relations manquantes — c'est ça qui causait l'erreur
     @ManyToOne
     @JoinColumn(name = "centre_don_id")
+    @JsonIgnoreProperties({"donneurs", "agentsBanque"})
     private CentreDon centreDon;
 
     @OneToMany(mappedBy = "donneur", cascade = CascadeType.ALL)
+    @JsonIgnoreProperties({"donneur"})
     private List<Don> dons;
 
     @OneToMany(mappedBy = "donneur", cascade = CascadeType.ALL)
+    @JsonIgnoreProperties({"donneur"})
     private List<RendezVous> rendezVous;
 }

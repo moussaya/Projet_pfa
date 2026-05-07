@@ -1,6 +1,7 @@
 package com.banquesang.model.entity;
 
 import com.banquesang.model.enums.StatutRDV;
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import jakarta.persistence.*;
 import lombok.*;
 import java.time.LocalDateTime;
@@ -37,9 +38,11 @@ public class RendezVous {
 
     @ManyToOne
     @JoinColumn(name = "donneur_id")
+    @JsonIgnoreProperties({"rendezVous", "dons", "centreDon", "motDePasse"})
     private Donneur donneur;
 
     @ManyToOne
     @JoinColumn(name = "centre_don_id")
+    @JsonIgnoreProperties({"donneurs", "agentsBanque"})
     private CentreDon centreDon;
 }

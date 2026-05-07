@@ -413,7 +413,7 @@ export default function AgentDashboardNew() {
                           <td>
                             <span
                               className={`${styles.statusBadge} ${
-                                styles[rdv.statut.toLowerCase()] ?? ''
+                                styles[rdv.statut?.toLowerCase() ?? ''] ?? ''
                               }`}
                             >
                               {labelStatutRdv(rdv.statut)}

@@ -27,7 +27,14 @@ public class AuthController {
         }
 
         Utilisateur u = utilisateur.get();
-        String role = u.getClass().getSimpleName().toUpperCase();
+
+        String role = switch (u.getClass().getSimpleName()) {
+            case "MedecinHopital" -> "MEDECIN_HOPITAL";
+            case "AgentBanque" -> "AGENT_BANQUE";
+            case "Administrateur" -> "ADMINISTRATEUR";
+            case "Donneur" -> "DONNEUR";
+            default -> u.getClass().getSimpleName().toUpperCase();
+        };
 
         return ResponseEntity.ok(Map.of(
                 "token", "savelife-" + role + "-" + email,
